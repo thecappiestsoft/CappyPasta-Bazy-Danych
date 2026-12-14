@@ -1,5 +1,7 @@
 # KapiPasta - Bazy Danych
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Bazy Danych na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-bazy-danych/)
+
 Kurs baz danych i SQL z kapibarą Kapi. Teoria, zadania, phpMyAdmin, konsola `mysql`, PHP i Python działają w przeglądarce, bez instalowania XAMPP-a.
 
 Materiał przygotowuje do **egzaminu zawodowego INF.03** (część: bazy danych) zgodnie z podstawą programową:
