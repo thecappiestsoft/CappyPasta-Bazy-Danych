@@ -140,8 +140,26 @@ function fromSql(sql) {
   return layout({ ents, rels });
 }
 
-/* ---------- interaktywny projektant ---------- */
+/* ---------- interaktywny projektant: KapiDiagram (moduł E/R) osadzony w ramce ---------- */
+function mountKapiDiagram(root, o) {
+  const params = { embed: '1', module: 'er', lang: o.lang === 'en' ? 'en' : 'pl', dark: o.dark ? '1' : '0', nostart: '1' };
+  if (o.spec) { params.spec = o.spec; params.title = o.title || ''; }
+  const boot = '<script>window.KD_PARAMS = ' + JSON.stringify(params).replace(/</g, '\\u003c') + ';<\/script>';
+  const html = G.KAPIDIAGRAM_HTML.replace('<head>', '<head>' + boot);
+  root.innerHTML = ''; root.classList.add('er-kd');
+  const f = document.createElement('iframe'); f.title = 'KapiDiagram'; f.style.cssText = 'border:0;width:100%;height:100%;display:block;background:#fff';
+  f.srcdoc = html; root.appendChild(f);
+  const kd = () => (f.contentWindow && f.contentWindow.KD) || null;
+  const api = {
+    frame: f,
+    get spec() { const K = kd(); if (!K) return o.spec || { ents: [], rels: [] }; const pg = K.page(); return { ents: pg.nodes.filter(n => n.type === 'er.entity').map(n => ({ n: n.text, x: n.x, y: n.y, a: (n.d.attrs || []).map(a => [a.n, a.t, ['pk', 'ai', 'nn', 'uq', 'fk'].filter(k => a[k]).join(',')]) })), rels: pg.edges.filter(e => e.type === 'er.rel').map(e => ({ a: (K.node(e.s.n) || {}).text, b: (K.node(e.t.n) || {}).text, ca: e.d.ca, cb: e.d.cb, n: e.text || '' })) }; },
+    sql: () => { const K = kd(); return K ? K.erToSql(K.page(), 'mysql') : toSql(o.spec || { ents: [], rels: [] }); },
+    svg: () => { const K = kd(); return K ? K.pageSVG(K.page(), {}) : svg(o.spec || {}, {}); },
+  };
+  ER.current = api; return api;
+}
 function mount(root, o = {}) {
+  if (G.KAPIDIAGRAM_HTML && !o.legacy) return mountKapiDiagram(root, o);
   const T = L10N[o.lang] || L10N.pl;
   const KEY = 'kapier-diagram';
   let spec = o.spec ? JSON.parse(JSON.stringify(o.spec)) : (() => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } })() || SAMPLE(o.lang);

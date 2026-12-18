@@ -58,7 +58,7 @@ Materiał przygotowuje do **egzaminu zawodowego INF.03** (część: bazy danych)
 - **🗄️ Podgląd bazy** w każdym zadaniu: dane i struktura tabel.
 - **KapiPHP** – interpreter PHP 8.2 (podzbiór) z `mysqli` (proceduralnym i obiektowym, z zapytaniami przygotowanymi) i formularzami `$_POST` / `$_GET`.
 - **Python** – Pyodide w przeglądarce z modułem `mysql.connector` podłączonym do KapiSQL.
-- **Projektant E/R** (przycisk 🧩): rysowanie encji i związków, generowanie `CREATE TABLE` z diagramu i diagramu z istniejących tabel.
+- **Projektant E/R** (przycisk 🧩) – moduł E/R programu [KapiDiagram](https://github.com/thecappiestsoft/KapiDiagram): tabele i związki tworzone przeciągnięciem, liczebności po najechaniu na linię, automatyczny klucz obcy, SQL w 4 dialektach, import z `CREATE TABLE`, eksport do PNG/PDF/SVG/draw.io i innych formatów.
 - **Trzy przygody:** Bibliotekarz, Recepcjonista, Skryba. Do tego postęp, odznaki, panel nauczyciela z efektami kształcenia, odblokowywanie działów i plik postępu ucznia z weryfikacją rozwiązań.
 
 ## Uruchomienie
@@ -98,7 +98,7 @@ Do sprawdzania zadań w Pythonie potrzebny jest `python3`.
 - `js/py/` – moduł `mysql.connector` dla Pythona
 - `js/dbcheck.js` – sprawdzanie rozwiązań
 - `js/dbui.js` – widoki lekcji, zadań i placu zabaw
-- `er/` – projektant E/R
+- `er/` – rysunki E/R w lekcjach (`er.js`) i osadzony KapiDiagram (`kapidiagram-embed.js`, generowany w repozytorium KapiDiagram poleceniem `node tools/bundle.js`)
 - `content/` – treść kursu, `tools/` – build i bundle
 
 ## Licencja
