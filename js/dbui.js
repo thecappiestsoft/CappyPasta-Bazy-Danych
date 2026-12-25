@@ -1,5 +1,5 @@
-/* ===== KapiPasta - Bazy Danych: lekcje, zadania, wyniki w stylu phpMyAdmin / konsoli mysql, plac zabaw =====
-   Nadpisuje ogólne widoki z js/app.js. Zapytania wykonuje KapiSQL (js/sql), PHP – KapiPHP, Python – Pyodide;
+/* ===== CappyPasta - Bazy Danych: lekcje, zadania, wyniki w stylu phpMyAdmin / konsoli mysql, plac zabaw =====
+   Nadpisuje ogólne widoki z js/app.js. Zapytania wykonuje CappySQL (js/sql), PHP – CappyPHP, Python – Pyodide;
    sprawdzanie zadań: js/dbcheck.js (to samo co w tools/build.js). */
 const DBS_ALL = window.COURSE_DBS || {};
 const dbsLang = () => DBS_ALL[S.lang] || DBS_ALL.pl || {};
@@ -109,7 +109,7 @@ PY.load = function () {
         py.runPython(`
 import js, types, sys, traceback
 SHIM = ${JSON.stringify(KPY.SHIM)}
-mod = types.ModuleType('mysql.connector'); mod.__dict__['_kapisql_bridge'] = lambda s: js.kapiBridge(s)
+mod = types.ModuleType('mysql.connector'); mod.__dict__['_cappysql_bridge'] = lambda s: js.kapiBridge(s)
 exec(compile(SHIM, 'mysql/connector/__init__.py', 'exec'), mod.__dict__)
 pkg = types.ModuleType('mysql'); pkg.connector = mod; pkg.__path__ = []
 sys.modules['mysql'] = pkg; sys.modules['mysql.connector'] = mod; sys.modules['mysql.connector.errors'] = mod.errors
@@ -430,4 +430,4 @@ document.addEventListener('click', async e => {
 }, true);
 document.addEventListener('change', e => { if (e.target && e.target.id === 'sbdb') { syncEditor(); SBX.db = e.target.value; CUR_DB = SBX.db; SBX.run = null; renderMain(); } });
 /* status silnika na pasku stanu */
-window.ENG = { sql: { get label() { return KSQL.isMy() ? `KapiSQL · MySQL ${KSQL.VERSION}` : `KapiSQL · MariaDB ${KSQL.VERSION.split('-')[0]}`; }, state: 'ready', onState() { return () => {}; } } };
+window.ENG = { sql: { get label() { return KSQL.isMy() ? `CappySQL · MySQL ${KSQL.VERSION}` : `CappySQL · MariaDB ${KSQL.VERSION.split('-')[0]}`; }, state: 'ready', onState() { return () => {}; } } };

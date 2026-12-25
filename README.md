@@ -1,6 +1,6 @@
-# KapiPasta - Bazy Danych
+# CappyPasta - Bazy Danych
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KapiPasta – Bazy Danych na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-bazy-danych/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Bazy Danych na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-bazy-danych/)
 
 Kurs baz danych i SQL z kapibarą Kapi. Teoria, zadania, phpMyAdmin, konsola `mysql`, PHP i Python działają w przeglądarce, bez instalowania XAMPP-a.
 
@@ -53,12 +53,12 @@ Materiał przygotowuje do **egzaminu zawodowego INF.03** (część: bazy danych)
   - pisanie zapytań, skryptów PHP i programów w Pythonie.
 
   Rozwiązanie jest sprawdzane przez wykonanie go na świeżej kopii bazy i porównanie wyniku: wierszy zapytania, zawartości tabel, struktury (DESCRIBE, klucze), kont i uprawnień albo strony wygenerowanej przez PHP.
-- **KapiSQL** – własny silnik SQL w JavaScripcie, zgodny z MariaDB 10.4 (XAMPP) albo MySQL 8.0 (zależnie od wybranego kursu): DDL i DML, złączenia, podzapytania, agregaty, klucze obce z CASCADE / SET NULL, CHECK, tryb ścisły, użytkownicy i uprawnienia do kolumn, komunikaty błędów jak w MariaDB.
+- **CappySQL** – własny silnik SQL w JavaScripcie, zgodny z MariaDB 10.4 (XAMPP) albo MySQL 8.0 (zależnie od wybranego kursu): DDL i DML, złączenia, podzapytania, agregaty, klucze obce z CASCADE / SET NULL, CHECK, tryb ścisły, użytkownicy i uprawnienia do kolumn, komunikaty błędów jak w MariaDB.
 - **phpMyAdmin albo konsola** – wyniki w widoku phpMyAdmin lub w oknie `cmd` z klientem `mysql` (przełącznik na pasku).
 - **🗄️ Podgląd bazy** w każdym zadaniu: dane i struktura tabel.
-- **KapiPHP** – interpreter PHP 8.2 (podzbiór) z `mysqli` (proceduralnym i obiektowym, z zapytaniami przygotowanymi) i formularzami `$_POST` / `$_GET`.
-- **Python** – Pyodide w przeglądarce z modułem `mysql.connector` podłączonym do KapiSQL.
-- **Projektant E/R** (przycisk 🧩) – moduł E/R programu [KapiDiagram](https://github.com/thecappiestsoft/KapiDiagram): tabele i związki tworzone przeciągnięciem, liczebności po najechaniu na linię, automatyczny klucz obcy, SQL w 4 dialektach, import z `CREATE TABLE`, eksport do PNG/PDF/SVG/draw.io i innych formatów.
+- **CappyPHP** – interpreter PHP 8.2 (podzbiór) z `mysqli` (proceduralnym i obiektowym, z zapytaniami przygotowanymi) i formularzami `$_POST` / `$_GET`.
+- **Python** – Pyodide w przeglądarce z modułem `mysql.connector` podłączonym do CappySQL.
+- **Projektant E/R** (przycisk 🧩) – moduł E/R programu [CappyDiagram](https://github.com/thecappiestsoft/CappyDiagram): tabele i związki tworzone przeciągnięciem, liczebności po najechaniu na linię, automatyczny klucz obcy, SQL w 4 dialektach, import z `CREATE TABLE`, eksport do PNG/PDF/SVG/draw.io i innych formatów.
 - **Trzy przygody:** Bibliotekarz, Recepcjonista, Skryba. Do tego postęp, odznaki, panel nauczyciela z efektami kształcenia, odblokowywanie działów i plik postępu ucznia z weryfikacją rozwiązań.
 
 ## Uruchomienie
@@ -70,7 +70,7 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/kapipasta-bazy-danych.html`. Python (Pyodide) pobiera się z CDN przy pierwszym uruchomieniu programu.
+Jest też wersja w jednym pliku: `node tools/bundle.js` tworzy `dist/cappypasta-bazy-danych.html`. Python (Pyodide) pobiera się z CDN przy pierwszym uruchomieniu programu.
 
 ## Budowanie treści
 
@@ -83,7 +83,7 @@ node tools/build.js --check    # tylko sprawdza, nic nie zapisuje
 node tools/build.js --only=16  # tylko wybrane działy
 ```
 
-Build wykonuje każdy przykład, fragment teorii i wzorcowe rozwiązanie każdego zadania na silniku KapiSQL / KapiPHP / Pythonie. Odpowiedzi do zadań „co zwróci” wylicza z prawdziwego wykonania. Zgłasza błędy, gdy:
+Build wykonuje każdy przykład, fragment teorii i wzorcowe rozwiązanie każdego zadania na silniku CappySQL / CappyPHP / Pythonie. Odpowiedzi do zadań „co zwróci” wylicza z prawdziwego wykonania. Zgłasza błędy, gdy:
 - coś nie działa,
 - błędna opcja jest równa poprawnej,
 - wersja „z błędem” daje ten sam wynik co poprawna,
@@ -93,15 +93,15 @@ Do sprawdzania zadań w Pythonie potrzebny jest `python3`.
 
 ## Struktura
 
-- `js/sql/` – KapiSQL: parser, silnik, DDL, formatowanie wyników, konsola `mysql`
-- `js/php/` – KapiPHP
+- `js/sql/` – CappySQL: parser, silnik, DDL, formatowanie wyników, konsola `mysql`
+- `js/php/` – CappyPHP
 - `js/py/` – moduł `mysql.connector` dla Pythona
 - `js/dbcheck.js` – sprawdzanie rozwiązań
 - `js/dbui.js` – widoki lekcji, zadań i placu zabaw
-- `er/` – rysunki E/R w lekcjach (`er.js`) i osadzony KapiDiagram (`kapidiagram-embed.js`, generowany w repozytorium KapiDiagram poleceniem `node tools/bundle.js`)
+- `er/` – rysunki E/R w lekcjach (`er.js`) i osadzony CappyDiagram (`kapidiagram-embed.js`, generowany w repozytorium CappyDiagram poleceniem `node tools/bundle.js`)
 - `content/` – treść kursu, `tools/` – build i bundle
 
-Silniki SQL i PHP (`js/sql/`, `js/php/`, `js/py/`) oraz `tools/ksql-node.js` i `tools/pyrun.js` pochodzą ze wspólnego modułu **KapiSQL**; wersję i skróty plików zapisuje `kapisql.json`. Poprawki wprowadzaj w KapiSQL, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze KapiSQL).
+Silniki SQL i PHP (`js/sql/`, `js/php/`, `js/py/`) oraz `tools/ksql-node.js` i `tools/pyrun.js` pochodzą ze wspólnego modułu **CappySQL**; wersję i skróty plików zapisuje `cappysql.json`. Poprawki wprowadzaj w CappySQL, a tu podmień kopię: `node tools/podmien.js <folder tej aplikacji>` (uruchamiane w folderze CappySQL).
 
 ## Licencja
 

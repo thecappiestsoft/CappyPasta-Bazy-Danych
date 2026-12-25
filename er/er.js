@@ -1,5 +1,5 @@
-/* ===== Projektant diagramów E/R (KapiER) – osobny moduł =====
-   Działa samodzielnie (er/index.html) i wbudowany w KapiPasta - Bazy Danych.
+/* ===== Projektant diagramów E/R (CappyER) – osobny moduł =====
+   Działa samodzielnie (er/index.html) i wbudowany w CappyPasta - Bazy Danych.
    ER.svg(spec, o)    – rysunek diagramu (notacja „kurza stopka” albo Chena), bez interakcji
    ER.mount(el, o)    – interaktywny projektant: encje, atrybuty, klucze, związki z liczebnością, SQL
    spec: { ents: [{ n, x, y, a: [[nazwa, typ, 'pk,ai,nn,uq,fk']] }], rels: [{ a, b, ca: '1'|'0..1', cb: 'N'|'1'|'0..N'|'M', n }] } */
@@ -125,9 +125,9 @@ function toSql(spec) {
     return `CREATE TABLE ${e.n} (\n${L.join(',\n')}\n);`;
   }).join('\n\n') + '\n';
 }
-/* ---------- diagram z poleceń CREATE TABLE (wymaga KapiSQL) ---------- */
+/* ---------- diagram z poleceń CREATE TABLE (wymaga CappySQL) ---------- */
 function fromSql(sql) {
-  const K = G.KSQL; if (!K) throw new Error('KapiSQL');
+  const K = G.KSQL; if (!K) throw new Error('CappySQL');
   const srv = K.createServer(); const s = srv.session(); s.query('CREATE DATABASE er_tmp'); s.query('USE er_tmp');
   const r = s.script(sql); const bad = r.find(x => x.err); if (bad) throw bad.err;
   const d = srv.db('er_tmp'); const ents = [], rels = [];
@@ -140,14 +140,14 @@ function fromSql(sql) {
   return layout({ ents, rels });
 }
 
-/* ---------- interaktywny projektant: KapiDiagram (moduł E/R) osadzony w ramce ---------- */
+/* ---------- interaktywny projektant: CappyDiagram (moduł E/R) osadzony w ramce ---------- */
 function mountKapiDiagram(root, o) {
   const params = { embed: '1', module: 'er', lang: o.lang === 'en' ? 'en' : 'pl', dark: o.dark ? '1' : '0', nostart: '1' };
   if (o.spec) { params.spec = o.spec; params.title = o.title || ''; }
   const boot = '<script>window.KD_PARAMS = ' + JSON.stringify(params).replace(/</g, '\\u003c') + ';<\/script>';
   const html = G.KAPIDIAGRAM_HTML.replace('<head>', '<head>' + boot);
   root.innerHTML = ''; root.classList.add('er-kd');
-  const f = document.createElement('iframe'); f.title = 'KapiDiagram'; f.style.cssText = 'border:0;width:100%;height:100%;display:block;background:#fff';
+  const f = document.createElement('iframe'); f.title = 'CappyDiagram'; f.style.cssText = 'border:0;width:100%;height:100%;display:block;background:#fff';
   f.srcdoc = html; root.appendChild(f);
   const kd = () => (f.contentWindow && f.contentWindow.KD) || null;
   const api = {
