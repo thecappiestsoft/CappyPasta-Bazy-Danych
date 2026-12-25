@@ -1,6 +1,6 @@
 # CappyPasta - Bazy Danych
 
-🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Bazy Danych na CappySoft.pl](https://cappysoft.pl/2026/12/11/kapipasta-bazy-danych/)
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappyPasta – Bazy Danych na CappySoft.pl](https://cappysoft.pl/2026/12/11/cappypasta-bazy-danych/)
 
 Kurs baz danych i SQL z kapibarą Kapi. Teoria, zadania, phpMyAdmin, konsola `mysql`, PHP i Python działają w przeglądarce, bez instalowania XAMPP-a.
 
