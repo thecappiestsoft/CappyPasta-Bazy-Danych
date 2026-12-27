@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CappyPasta - Bazy Danych</title>
+  <meta name="cappy-a11y" content="v1">
   <meta name="description" content="CappyPasta - Bazy Danych: kurs SQL i baz danych pod egzamin INF.03 z kapibarą Kapi. MariaDB w przeglądarce (phpMyAdmin i konsola mysql), PHP z mysqli, Python, projektant diagramów E/R, zadania sprawdzane automatycznie.">
   <link rel="icon" href="icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +14,12 @@
   <link rel="stylesheet" href="css/db.css">
   <link rel="stylesheet" href="er/er.css">
   <link rel="stylesheet" href="css/ui2.css?v=202612051829">
+  <link rel="stylesheet" href="css/cappy-a11y.css">
 </head>
 <body class="bibliotekarz light ide-pma">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div id="a11y-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="a11y-alert" class="sr-only" role="alert"></div>
   <div id="app"></div>
 
   <!-- Wygenerowane przez tools/build.js: kurs PL + EN (odpowiedzi zaplombowane) i skrypty baz danych -->
@@ -47,5 +52,7 @@
   <!-- panel nauczyciela -->
   <script src="js/teacher.js"></script>
   <script src="js/ui2.js?v=202612051829"></script>
+  <!-- dostępność (WCAG 2.2 AA) -->
+  <script src="js/cappy-a11y.js"></script>
 </body>
 </html>
